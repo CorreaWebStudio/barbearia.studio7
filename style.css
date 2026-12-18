@@ -1,5 +1,4 @@
-:root{--bg:#efe6d2;--ink:#1d1a16;--green:#1f3b2d;--brass:#9a7a2e;--red:#8a2b25;--card:#f6efdf;--line:#c9b98f;
-box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root{--bg:#efe6d2;--ink:#1d1a16;--green:#1f3b2d;--brass:#9a7a2e;--red:#8a2b25;--card:#f6efdf;--line:#c9b98f}
 
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15231b;--ink:#efe6d2;--green:#0e1a13;--brass:#d2b25a;--red:#c4574f;--card:#1c3025;--line:#3d5646}}
 
@@ -12,7 +11,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Lora,Georgia,
 h1,h2,h3{font-family:'Bevan' ,Georgia,serif; font-weight:400;line-height:1.15;margin:0}
 .wrap{max-width:960px;margin:0 auto;padding:0 20px}
 .pole{height:18px;background:repeating-linear-gradient(135deg,#8a2b25 0 14px,#efe6d2 14px 28px,#25456b 28px 42px,#efe6d2 42px 56px)}
-header.hero{background:var(--green);color:#efe6d2;text-align:center;padding:64px 0 56px}
+header.hero{background:var(--green);color:#efe6d2;text-align:center;padding:calc(64px + env(safe-area-inset-top,0px)) 0 56px}
 .hero .est{font-style:italic;color:#d2b25a;margin:0 0 12px}
 .hero h1{font-size:clamp(2.4rem,9vw,4.6rem);color:#f6efdf;text-shadow:3px 3px 0 #000a}
 .hero p.sub{max-width:34em;margin:18px auto 30px;font-size:1.1rem}
@@ -26,7 +25,7 @@ h2{font-size:clamp(1.7rem,5vw,2.3rem);color:var(--green);text-align:center;margi
 
 :root[data-theme="dark"] h2{color:var(--brass)}
 .lead{text-align:center;margin:0 auto 32px;max-width:32em}
-.menu{display:grid;gap:0 40px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.menu{display:grid;gap:0 40px;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr))}
 .item{display:flex;align-items:baseline;gap:8px;padding:12px 0}
 .item b{font-weight:600}
 .item i{flex:1;border-bottom:2px dotted var(--line);transform:translateY(-4px)}
@@ -39,11 +38,11 @@ h2{font-size:clamp(1.7rem,5vw,2.3rem);color:var(--green);text-align:center;margi
 .barber h3{font-size:1.2rem}
 .barber p{margin:4px 0 0;font-style:italic}
 
-.info{display:grid;gap:32px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.info{display:grid;gap:32px;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr))}
 .info h3{font-size:1.3rem;margin-bottom:10px;color:var(--red)}
 .hours div{display:flex;justify-content:space-between;border-bottom:1px dotted var(--line);padding:6px 0}
 
-.map{display:flex;place-items:center;min-height:180px;border:2px solid var(--line);background:var(--card);text-align:center;padding:16px}
+.map{display:block;min-height:180px;border:2px solid var(--line);background:var(--card);padding:0;line-height:0}
 
 footer{background:var(--green);color:#efe6d2;text-align:center;padding:32px 0;font-size:.95rem}
 footer a{color:#d2b25a}
@@ -112,4 +111,39 @@ input,select{width:100%;padding:10px;font:inherit;background:var(--bg);color:var
   object-fit:cover;
   object-position:center top;
   display:block;
+}
+
+/* ===== Ajustes para celular ===== */
+img,iframe{max-width:100%}
+
+/* mapa responsivo */
+.map iframe{width:100%;height:320px;border:0;display:block}
+
+/* horários: não estourar em telas estreitas */
+.hours div{flex-wrap:wrap;gap:2px 12px}
+.hours div span:last-child{text-align:right;margin-left:auto}
+
+/* rodapé: o botão flutuante não cobre o texto */
+footer{padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}
+.foot-inner{max-width:100%}
+.foot-inner > div{overflow-wrap:anywhere}
+
+/* modal: rola se a tela for baixa (celular deitado, teclado aberto) */
+dialog{max-height:calc(100dvh - 32px);overflow-y:auto}
+
+@media (max-width:480px){
+  section{padding:40px 0}
+  header.hero{padding:calc(48px + env(safe-area-inset-top,0px)) 0 40px}
+  .hero .est{padding:0 8px}
+
+  /* equipe lado a lado */
+  .team{grid-template-columns:repeat(2,1fr);gap:16px}
+  .frame{width:120px;height:120px}
+
+  /* botões do modal empilhados */
+  .row{flex-direction:column-reverse}
+  .btn{padding:14px 20px}
+
+  /* botão flutuante um pouco menor */
+  .fab{padding:10px 16px;font-size:.95rem}
 }
